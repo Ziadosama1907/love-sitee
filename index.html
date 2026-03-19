@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Love Animation</title>
+
+<style>
+
+body{
+margin:0;
+background:rgb(2, 0, 0);
+overflow:hidden;
+font-family:Arial;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+}
+
+#text{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:110px;
+color:red;
+font-weight:bold;
+text-shadow:0 0 25px red;
+transition:all 0.3s ease;
+}
+
+</style>
+</head>
+
+<body>
+
+
+    <script>
+let password = prompt("Enter password ❤️");
+
+if(password !== "3/31"){
+  document.body.innerHTML = "<h1 style='color:white;text-align:center'>Access Denied ❌</h1>";
+}
+</script>
+
+<canvas id="matrix"></canvas>
+<div id="text">3</div>
+
+<script>
+
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const letters = "LOVE";
+const fontSize = 16;
+const columns = canvas.width / fontSize;
+
+const drops = [];
+
+for(let x = 0; x < columns; x++){
+drops[x] = 1;
+}
+
+function draw(){
+
+ctx.fillStyle = "rgba(0,0,0,0.04)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle = "red";
+ctx.font = fontSize + "px monospace";
+
+for(let i = 0; i < drops.length; i++){
+
+const text = letters[Math.floor(Math.random()*letters.length)];
+
+ctx.fillText(text, i*fontSize, drops[i]*fontSize);
+
+if(drops[i]*fontSize > canvas.height && Math.random() > 0.97){
+drops[i] = 0;
+}
+
+drops[i]++;
+
+}
+
+}
+
+setInterval(draw, 25); // أسرع من الأول
+
+
+const messages = [
+"3",
+"2",
+"1",
+"Happy",
+"Anniversary",
+"Day",
+"To",
+"Sou",
+"❤"
+];
+
+let index = 0;
+
+const text = document.getElementById("text");
+
+function showText(){
+
+text.innerText = messages[index];
+
+index++;
+
+if(index < messages.length){
+
+setTimeout(showText, 680); // أسرع
+
+}
+else {
+    // هنا التحويل التلقائي بعد ما تخلص الرسائل
+    setTimeout(function() {
+        window.location.href = "page2.html"; // غير هذا الرابط للصفحة اللي عايزها
+    }, 1500); // ينتظر 1.5 ثانية بعد آخر رسالة ثم يحول
+}
+
+}
+
+setTimeout(showText,680);
+ 
+</script>
+
+</body>
+
+</html>

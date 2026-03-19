@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Anniversary</title>
+
+<style>
+
+body{
+margin:0;
+background:black; /* الخلفية السوداء */
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+height:100vh;
+font-family:Arial;
+}
+
+/* النجوم */
+
+.star{
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+opacity:.8;
+animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:.3}
+to{opacity:1}
+}
+
+/* النص */
+
+.title{
+font-size:45px;
+font-weight:bold;
+text-align:center;
+margin-bottom:15px;
+color:white;
+}
+
+/* الشموع */
+
+.candles{
+font-size:28px;
+letter-spacing:8px;
+margin-bottom:5px;
+}
+
+/* الشخصية */
+
+.character{
+width:200px;
+animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-10px)}
+100%{transform:translateY(0)}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="candles">
+🕯 🕯 🕯 🕯 🕯
+</div>
+
+<div class="title">
+<span style="color:#bd0d0d">Happy</span><br>
+<span style="color:#b40d0d">Anniversary</span><br>
+<span style="color:#ca1f1f">Day</span>
+</div>
+
+<img class="character"
+src="img/flower.png">
+
+<script>
+
+/* النجوم */
+
+for(let i=0;i<120;i++){
+
+let star=document.createElement("div")
+
+star.className="star"
+
+star.style.top=Math.random()*100+"%"
+star.style.left=Math.random()*100+"%"
+
+star.style.animationDuration=(Math.random()*2+1)+"s"
+
+document.body.appendChild(star)
+
+}
+
+ {
+    // هنا التحويل التلقائي بعد ما تخلص الرسائل
+    setTimeout(function() {
+        window.location.href = "page3.html"; // غير هذا الرابط للصفحة اللي عايزها
+    }, 1500); // ينتظر 1.5 ثانية بعد آخر رسالة ثم يحول
+}
+
+</script>
+
+</body>
+</html>

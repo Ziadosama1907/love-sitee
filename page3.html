@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Sou ❤️</title>
+
+<style>
+
+body{
+margin:0;
+background:black;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+font-family:Arial;
+}
+
+/* ⭐ النجوم */
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+opacity:.8;
+animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:.2}
+to{opacity:1}
+}
+
+/* مربع الكلام */
+.top-box{
+background:white;
+color:black;
+padding:10px 20px;
+border-radius:12px;
+margin-bottom:20px;
+font-size:18px;
+z-index:10;
+}
+
+/* الكتاب */
+.book{
+width:420px;
+height:280px;
+position:relative;
+perspective:2000px;
+cursor:pointer;
+}
+
+/* الصفحة */
+.page{
+width:100%;
+height:100%;
+position:absolute;
+top:0;
+left:0;
+transform-style:preserve-3d;
+transform-origin:left;
+transition:1s ease-in-out;
+}
+
+/* الوجهين */
+.front, .back{
+position:absolute;
+width:100%;
+height:100%;
+backface-visibility:hidden;
+}
+
+.front img,
+.back img{
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:12px;
+}
+
+/* ظهر الصفحة */
+.back{
+transform:rotateY(180deg);
+}
+
+/* التقليب */
+.flipped{
+transform:rotateY(-180deg);
+}
+
+/* ظل */
+.page::after{
+content:'';
+position:absolute;
+width:100%;
+height:100%;
+background:linear-gradient(to right,rgba(0,0,0,0.4),transparent);
+border-radius:12px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="top-box" id="text">
+Click to start ❤️
+</div>
+
+<div class="book" id="book">
+
+<!-- الصفحات -->
+<div class="page">
+  <div class="front"><img src="img/1.jpg"></div>
+  <div class="back"><img src="img/2.jpeg"></div>
+</div>
+
+<div class="page">
+  <div class="front"><img src="img/3.jpeg"></div>
+  <div class="back"><img src="img/4.jpeg"></div>
+</div>
+
+<div class="page">
+  <div class="front"><img src="img/5.jpeg"></div>
+  <div class="back"><img src="img/7.jpeg"></div>
+</div>
+
+<div class="page">
+  <div class="front"><img src="img/8.jpeg"></div>
+  <div class="back"><img src="img/9.jpeg"></div>
+</div>
+
+<div class="page">
+  <div class="front"><img src="img/10.jpeg"></div>
+  <div class="back"><img src="img/1.jpg"></div>
+</div>
+
+</div>
+
+<script>
+
+/* ⭐ النجوم */
+for(let i=0;i<120;i++){
+let star=document.createElement("div");
+star.className="star";
+star.style.top=Math.random()*100+"%";
+star.style.left=Math.random()*100+"%";
+star.style.animationDuration=(Math.random()*2+1)+"s";
+document.body.appendChild(star);
+}
+
+/* الكتاب */
+const pages = document.querySelectorAll(".page");
+const text = document.getElementById("text");
+const book = document.getElementById("book");
+
+const messages = [
+"Happy Anniversary ❤️",
+"You are my happiness ❤️",
+"I love you 💖",
+"Forever together 💞",
+"❤️ The End ❤️"
+];
+
+let current = 0;
+
+/* ترتيب الصفحات */
+pages.forEach((page, i)=>{
+page.style.zIndex = pages.length - i;
+});
+
+book.addEventListener("click", ()=>{
+
+if(current < pages.length){
+
+let page = pages[current];
+
+page.classList.add("flipped");
+
+/* بعد التقليب تروح ورا */
+setTimeout(()=>{
+page.style.zIndex = 0;
+},1000);
+
+text.innerText = messages[current];
+
+current++;
+
+/* 🔥 لو دي آخر صفحة */
+if(current === pages.length){
+  
+  setTimeout(()=>{
+    window.location.href = "page4.html"; // غير الاسم لو مختلف
+  }, 1500);
+
+}
+
+}else{
+return;
+}
+
+});
+
+</script>
+
+</body>
+</html>
